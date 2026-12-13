@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GETTER AI Academy</title>
+<meta name="description" content="Formação corporativa aplicada em Agentic AI e Intelligent Robotics: Claude, Python, cloud e Physical AI para engenharia, P&D e automação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d12; --bg2:#0b141b; --card:#0f1a22; --card2:#132029;
+  --line:rgba(255,255,255,.08); --line2:rgba(79,227,214,.28);
+  --text:#e9f1f2; --muted:#93a7ae; --dim:#6b7f87;
+  --accent:#4fe3d6; --accent-ink:#04201e; --accent-soft:rgba(79,227,214,.10);
+  --warn:#f2b45a; --ok:#4fe3a0; --stop:#ff7a7a;
+  --radius:16px; --max:1200px;
+}
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;line-height:1.12;letter-spacing:-.02em}
+.wrap{max-width:calc(var(--max) + 48px);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.accent{color:var(--accent)}
+.label{display:inline-flex;gap:10px;align-items:center;font:600 13px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.label::before{content:"";width:28px;height:2px;background:var(--accent);border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font:600 15px/1 Inter;transition:.2s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line2);color:var(--text)}
+.btn-ghost:hover{background:var(--accent-soft)}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,13,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:24px;width:auto}
+.logo small{font:500 13px Inter;letter-spacing:.02em;color:var(--accent);padding-left:12px;border-left:1px solid var(--line2);line-height:20px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+.nav ul a:hover{color:var(--text)}
+.nav .btn{padding:10px 18px;font-size:14px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:500 14px Inter}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-bg{position:absolute;inset:0 0 0 auto;width:62%;background:url(hero.png) center/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,13,18,.85) 22%,rgba(7,13,18,.2) 60%,rgba(7,13,18,.35) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.hero .wrap{position:relative;padding-top:112px;padding-bottom:96px}
+.hero h1{font-size:clamp(40px,6vw,72px);max-width:12ch;margin:22px 0 22px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#c4d3d7;max-width:52ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:64px;max-width:760px}
+.stat{background:rgba(11,20,27,.86);padding:20px 22px}
+.stat b{display:block;font:700 30px/1.1 Sora;color:var(--text)}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* sections */
+section{padding:104px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.head{max-width:760px;margin-bottom:52px}
+.head h2{font-size:clamp(30px,4vw,46px);margin:18px 0 16px}
+.head p{color:var(--muted);font-size:18px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.card .num{font:700 13px Sora;color:var(--accent);letter-spacing:.1em;margin-bottom:18px;display:block}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:20px}
+.icon svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* why */
+.why-list{display:grid;gap:14px}
+.why-list li{list-style:none;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:#c9d6da}
+.why-list li::before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:2px;background:var(--accent)}
+.quote{font:600 clamp(24px,2.6vw,32px)/1.3 Sora;letter-spacing:-.01em}
+.quote em{font-style:normal;color:var(--accent)}
+
+/* journey */
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.week{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
+.week .w{display:flex;justify-content:space-between;align-items:center;font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.week .w b{color:var(--accent);font-family:Sora;font-size:13px}
+.week h3{font-size:18px}
+.week ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.week ul li::before{content:"· ";color:var(--accent)}
+.week .lab{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:#c4d3d7}
+.week .lab strong{color:var(--text);font-weight:600}
+.branch{display:inline-block;margin-top:8px;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line2);padding:6px 9px;border-radius:8px}
+.phase{display:flex;gap:12px;align-items:center;margin:0 0 18px;color:var(--muted);font-size:14px}
+.phase span{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.phase + .weeks{margin-bottom:40px}
+
+/* workcell flow */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px;min-height:150px}
+.step.key{border-color:var(--accent);background:linear-gradient(180deg,rgba(79,227,214,.12),var(--card))}
+.step b{font:700 12px Sora;color:var(--accent);letter-spacing:.1em}
+.step h4{font-size:15px;margin:10px 0 6px}
+.step p{font-size:13px;color:var(--muted)}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:14px;z-index:2}
+.layers{display:grid;grid-template-columns:1fr 3fr 2fr;gap:12px;margin-bottom:56px;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase}
+.layers div{padding:10px 14px;border-radius:10px;text-align:center}
+.layers .l1{background:transparent;border:1px dashed var(--line);color:var(--dim)}
+.layers .l2{background:var(--accent-soft);border:1px solid var(--line2);color:var(--accent)}
+.layers .l3{background:rgba(255,255,255,.03);border:1px solid var(--line);color:#c4d3d7}
+.task{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:22px 24px;font:500 19px/1.4 Sora;margin-bottom:20px}
+ol.steps{counter-reset:s;list-style:none;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:14px;color:#c9d6da;font-size:15px}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font:700 13px Sora;color:var(--accent);min-width:24px;padding-top:2px}
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;font-size:15px;color:#c9d6da}
+.checks li::before{content:"✓";color:var(--accent);font-weight:700}
+
+/* safety table */
+.table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:15px}
+.table th,.table td{padding:15px 20px;text-align:left;border-bottom:1px solid var(--line)}
+.table th{background:var(--card2);font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.table tr:last-child td{border-bottom:0}
+.table td{background:var(--card)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.yes{color:var(--ok);background:rgba(79,227,160,.10)}
+.pill.lim{color:var(--warn);background:rgba(242,180,90,.10)}
+.pill.no{color:var(--stop);background:rgba(255,122,122,.10)}
+.pill.hum{color:var(--accent);background:var(--accent-soft)}
+.note{margin-top:20px;color:var(--muted);font-size:14px}
+
+/* method */
+.cycle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:48px}
+.cycle div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.cycle b{font:700 12px Sora;color:var(--accent)}
+.cycle h4{font-size:17px;margin:8px 0 6px}
+.cycle p{font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:16px}
+.bar{display:grid;grid-template-columns:220px 1fr 48px;gap:16px;align-items:center;font-size:14px;color:#c9d6da}
+.bar .track{height:10px;background:rgba(255,255,255,.05);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,#1fb5c9,var(--accent));border-radius:999px}
+.bar b{font-family:Sora;text-align:right}
+.agenda{list-style:none;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.agenda li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 20px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:#c9d6da}
+.agenda li:last-child{border-bottom:0}
+.agenda li span{color:var(--accent);font-weight:600;font-family:Sora;font-size:13px}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.aud div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:left}
+.aud h4{font-size:16px;margin-top:4px}
+
+/* stack */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;color:#c9d6da}
+.chip.hl{border-color:var(--line2);color:var(--accent);background:var(--accent-soft)}
+
+/* academy */
+.fam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:56px}
+.fam div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.fam h4{font-size:16px;margin-bottom:6px}
+.fam p{font-size:13px;color:var(--muted)}
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:56px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mod code{font:600 12px ui-monospace,Menlo,monospace;color:var(--accent)}
+.mod h5{font:600 14px/1.3 Sora;margin:6px 0 4px}
+.mod span{font-size:12px;color:var(--dim)}
+.mod.flex{border-color:var(--line2)}
+.legend{display:flex;gap:18px;align-items:center;font-size:13px;color:var(--muted);margin:-36px 0 20px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;border:1px solid var(--line2);background:var(--accent-soft);margin-right:6px;vertical-align:-1px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ladder div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;padding-top:28px}
+.ladder div:nth-child(2){border-color:var(--line2)}
+.ladder small{font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ladder h4{font-size:18px;margin:6px 0 8px}
+.ladder p{font-size:14px;color:var(--muted)}
+.ladder .tag{position:absolute;top:-11px;left:22px;font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:4px 9px;border-radius:6px}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tracks div{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tracks small{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.tracks b{font:600 15px Sora}
+.tracks span{font-size:13px;color:var(--muted)}
+.sub{font-size:22px;margin:0 0 20px}
+
+/* refs */
+.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.refs div{padding:22px;border-top:2px solid var(--accent);background:var(--card);border-radius:0 0 14px 14px}
+.refs h4{font-size:16px;margin-bottom:6px}
+.refs p{font-size:14px;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font:600 17px Sora;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 20px;color:var(--muted)}
+
+/* cta */
+.cta{position:relative;overflow:hidden;padding:0;border-bottom:0}
+.cta-bg{position:absolute;inset:0 0 0 auto;width:55%;background:url(cta.png) center/cover no-repeat}
+.cta-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,13,18,.7) 35%,rgba(7,13,18,.1) 100%)}
+.cta .wrap{position:relative;padding-top:130px;padding-bottom:130px}
+.cta h2{font-size:clamp(34px,5vw,60px);max-width:13ch;margin:18px 0 18px}
+.cta p{color:#c4d3d7;max-width:46ch;font-size:18px;margin-bottom:32px}
+
+footer{background:#050a0e;border-top:1px solid var(--line);padding:56px 0 40px;font-size:14px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.foot h5{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a:hover{color:var(--accent)}
+.slogan{font:700 13px Sora;letter-spacing:.24em;color:var(--accent);margin:14px 0 10px}
+.legal{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1080px){
+  .weeks,.fam,.mods,.refs,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step:nth-child(3)::after{display:none}
+  .layers{display:none}
+  .cycle,.aud{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .nav ul,.nav .btn{display:none}
+  .menu-btn{display:block}
+  .nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:68px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 24px}
+  .nav.open ul li a{display:block;padding:12px 0}
+  .hero-bg{width:100%;opacity:.45}
+  .hero .wrap{padding-top:80px;padding-bottom:64px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g3{grid-template-columns:1fr}
+  .cycle,.aud{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot{grid-template-columns:1fr}
+  .bar{grid-template-columns:1fr 48px}
+  .bar .lbl{grid-column:1/-1}
+  .cta-bg{width:100%;opacity:.35}
+  section{padding:80px 0}
+}
+@media (max-width:560px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .weeks,.fam,.mods,.refs,.ladder,.flow,.tracks,.g4{grid-template-columns:1fr}
+  .step::after{display:none}
+  .cycle,.aud{grid-template-columns:1fr}
+  .agenda li{grid-template-columns:1fr;gap:2px}
+  .table th,.table td{padding:12px 14px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" id="nav">
+    <a href="#top" class="logo"><img src="logo.webp" alt="GETTER" width="112" height="24"><small>AI Academy</small></a>
+    <ul>
+      <li><a href="#formacao">Formação</a></li>
+      <li><a href="#jornada">Jornada</a></li>
+      <li><a href="#projeto">Projeto</a></li>
+      <li><a href="#metodologia">Metodologia</a></li>
+      <li><a href="#academy">A Academy</a></li>
+      <li><a href="#faq">Perguntas</a></li>
+    </ul>
+    <a href="#contato" class="btn btn-primary">Fale com a gente</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg" role="img" aria-label="Braço robótico em uma célula industrial, com engenheiro acompanhando a simulação"></div>
+  <div class="wrap">
+    <span class="label">Agentic AI &amp; Intelligent Robotics</span>
+    <h1>Da intenção à ação no <span class="accent">mundo físico.</span></h1>
+    <p class="lead">Formação corporativa aplicada em Claude, Python, cloud e Physical AI para equipes de engenharia, P&amp;D e automação. Sua equipe constrói, testa e demonstra um protótipo real em 8 semanas.</p>
+    <div class="ctas">
+      <a href="#contato" class="btn btn-primary">Fale com um especialista</a>
+      <a href="#jornada" class="btn btn-ghost">Ver a jornada</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>40 h</b><span>32 h ao vivo + 8 h orientadas</span></div>
+      <div class="stat"><b>8</b><span>semanas, um encontro de 4 h</span></div>
+      <div class="stat"><b>18</b><span>participantes por turma, no máximo</span></div>
+      <div class="stat"><b>60%</b><span>prática e projeto</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section id="formacao">
+  <div class="wrap grid g2" style="gap:56px;align-items:center">
+    <div class="rv">
+      <span class="label">01 · Por que agora</span>
+      <h2 style="font-size:clamp(30px,4vw,46px);margin:18px 0 24px">Da IA generativa ao mundo físico.</h2>
+      <ul class="why-list">
+        <li>Agentes já apoiam engenharia, operação e decisão.</li>
+        <li>Robótica inteligente exige software, contexto e autonomia controlada.</li>
+        <li>O próximo salto da indústria combina IA, cloud e automação física.</li>
+      </ul>
+    </div>
+    <div class="rv">
+      <p class="quote">A IA decide <em>o quê</em>.<br>A camada determinística decide <em>como</em> e <em>se</em> executa.</p>
+      <p style="color:var(--muted);margin-top:20px;font-size:17px">Esse é o princípio que atravessa toda a formação: o LLM interpreta, planeja e propõe. Quem move o robô é um sistema validado, com limites e aprovação humana.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCIES -->
+<section class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">02 · A formação</span>
+      <h2>Uma formação, três competências integradas.</h2>
+      <p>Não é um curso de prompts nem um curso de robótica. É engenharia aplicada que liga os dois mundos.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card rv">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div>
+        <span class="num">01</span>
+        <h3>Engenharia aumentada por IA</h3>
+        <p>Usar Claude e Claude Code para entender problemas, programar em Python, revisar soluções, escrever testes e documentar decisões de engenharia.</p>
+      </div>
+      <div class="card rv">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 16M12 11.5l5.5 4.5"/></svg></div>
+        <span class="num">02</span>
+        <h3>Engenharia de agentes</h3>
+        <p>Construir agentes com LLMs, RAG, chamadas de ferramentas e coordenação multiagente, escolhendo a arquitetura certa para cada problema.</p>
+      </div>
+      <div class="card rv">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20h8M8 20v-4l4-6 5 2M12 10l-2-4M17 12l2 3"/><circle cx="12" cy="10" r="1.5"/></svg></div>
+        <span class="num">03</span>
+        <h3>Physical AI e automação</h3>
+        <p>Conectar decisões cognitivas a interfaces robóticas, executar manipulação em simulação e entender o limite entre IA probabilística e controle determinístico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="jornada">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">03 · Jornada</span>
+      <h2>8 semanas de evolução prática.</h2>
+      <p>Cada encontro acrescenta uma capacidade ao mesmo projeto. Cada etapa vira uma branch no Git, com critério de pronto claro.</p>
+    </div>
+
+    <div class="phase rv"><span>Semanas 1–4</span> Fundamentos, Python e agentes</div>
+    <div class="weeks">
+      <article class="week rv">
+        <div class="w">Semana <b>01</b></div>
+        <h3>AI Foundations &amp; Physical AI</h3>
+        <ul><li>LLMs, multimodais e agentes</li><li>Workflow × copiloto × agente</li><li>Limites: alucinação, custo, latência</li><li>Panorama de VLA e robot foundation models</li></ul>
+        <div class="lab"><strong>Lab:</strong> decompor uma demanda industrial e testar prompts com Claude.<br><span class="branch">mapa de oportunidades</span></div>
+      </article>
+      <article class="week rv">
+        <div class="w">Semana <b>02</b></div>
+        <h3>Python &amp; Claude Code</h3>
+        <ul><li>Python essencial, JSON e HTTP</li><li>Git, ambientes e dependências</li><li>Desenvolvimento assistido com revisão</li><li>Primeiro agente com loop limitado</li></ul>
+        <div class="lab"><strong>Lab:</strong> escrever, depurar e testar um programa que vira agente.<br><span class="branch">01-agent</span></div>
+      </article>
+      <article class="week rv">
+        <div class="w">Semana <b>03</b></div>
+        <h3>RAG, Tools &amp; Cloud APIs</h3>
+        <ul><li>Claude API via SDK Python</li><li>Function calling e contratos</li><li>Embeddings e recuperação com fonte</li><li>MCP como padrão de conexão</li></ul>
+        <div class="lab"><strong>Lab:</strong> agente que consulta manuais e chama tools autorizadas.<br><span class="branch">02-knowledge-tools</span></div>
+      </article>
+      <article class="week rv">
+        <div class="w">Semana <b>04</b></div>
+        <h3>Multi-Agent Orchestration</h3>
+        <ul><li>Único × multiagente: quando vale</li><li>Roteador, planejador, supervisor</li><li>Estado, memória e checkpoints</li><li>Human-in-the-loop e limites</li></ul>
+        <div class="lab"><strong>Lab:</strong> supervisor com especialistas, logs e aprovação.<br><span class="branch">03-orchestration</span></div>
+      </article>
+    </div>
+
+    <div class="phase rv"><span>Semanas 5–8</span> Cloud, Physical AI e robótica</div>
+    <div class="weeks">
+      <article class="week rv">
+        <div class="w">Semana <b>05</b></div>
+        <h3>Physical AI &amp; Robotics Architecture</h3>
+        <ul><li>Percepção → planejamento → controle</li><li>Manipuladores, frames e cinemática</li><li>Cognição × controle em tempo real</li><li>VLA como fronteira tecnológica</li></ul>
+        <div class="lab"><strong>Lab:</strong> agente gera uma RobotTask validada por schema.<br><span class="branch">04-robot-interface</span></div>
+      </article>
+      <article class="week rv">
+        <div class="w">Semana <b>06</b></div>
+        <h3>Robot Manipulation &amp; Simulation</h3>
+        <ul><li>ROS 2: nós, tópicos, serviços, ações</li><li>MoveIt 2 e planning scene</li><li>Colisões e trajetórias</li><li>Pick-and-place e leitura de falhas</li></ul>
+        <div class="lab"><strong>Lab:</strong> manipulação em simulação, com ambiente pronto.<br><span class="branch">05-manipulation</span></div>
+      </article>
+      <article class="week rv">
+        <div class="w">Semana <b>07</b></div>
+        <h3>Agent-to-Robot, Cloud &amp; Safety</h3>
+        <ul><li>Arquitetura cloud ponta a ponta</li><li>Containers, segredos e custos</li><li>Validação determinística e humana</li><li>Fallback, tracing e evidências</li></ul>
+        <div class="lab"><strong>Lab:</strong> tarefa autorizada executada na célula via cloud.<br><span class="branch">06-integrated-cell</span></div>
+      </article>
+      <article class="week rv">
+        <div class="w">Semana <b>08</b></div>
+        <h3>Capstone, Evals &amp; Technology Review</h3>
+        <ul><li>Evals, testes e red-team</li><li>Análise de falhas</li><li>Robot learning, digital twins</li><li>Oportunidades de P&amp;D</li></ul>
+        <div class="lab"><strong>Entrega:</strong> demonstração final e plano de evolução.<br><span class="branch">main · v1.0</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="projeto" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">04 · Projeto integrador</span>
+      <h2>Cognitive Robotic Workcell.</h2>
+      <p>Uma célula virtual de manipulação comandada por agentes é o fio condutor da formação. Sem depender de um robô específico, e sempre em simulação.</p>
+    </div>
+    <div class="flow">
+      <div class="step rv"><b>01</b><h4>Solicitação</h4><p>Pedido do engenheiro em linguagem natural</p></div>
+      <div class="step rv"><b>02</b><h4>Agentes</h4><p>Claude + Python interpretam e planejam</p></div>
+      <div class="step rv"><b>03</b><h4>RAG &amp; Tools</h4><p>Procedimento técnico e tools autorizadas</p></div>
+      <div class="step rv"><b>04</b><h4>Validação humana</h4><p>Aprovação quando a ação é controlada</p></div>
+      <div class="step key rv"><b>05</b><h4>Interface robótica</h4><p>RobotTask validada por regras determinísticas</p></div>
+      <div class="step rv"><b>06</b><h4>Simulação e evidências</h4><p>ROS 2, MoveIt 2, logs e resultado</p></div>
+    </div>
+    <div class="layers rv">
+      <div class="l1">Entrada</div>
+      <div class="l2">Camada cognitiva · probabilística</div>
+      <div class="l3">Camada determinística · controlada</div>
+    </div>
+
+    <div class="grid g2" style="gap:40px">
+      <div class="rv">
+        <h3 class="sub">Uma tarefa, do pedido à prova</h3>
+        <div class="task">“Separe a peça A do compartimento 2 e coloque-a na bandeja de inspeção.”</div>
+        <ol class="steps">
+          <li>Interpreta a solicitação.</li>
+          <li>Recupera do RAG o procedimento técnico.</li>
+          <li>Verifica pré-condições e o estado da célula.</li>
+          <li>Cria uma tarefa tipada (RobotTask).</li>
+          <li>Pede aprovação humana se a ação for controlada.</li>
+          <li>Envia ao serviço robótico e recebe o status.</li>
+          <li>Interpreta o resultado e registra o trace.</li>
+        </ol>
+      </div>
+      <div class="rv">
+        <h3 class="sub">Critérios de aceite do protótipo</h3>
+        <ul class="checks">
+          <li>Consulta informações com referência à fonte.</li>
+          <li>Usa apenas ferramentas permitidas.</li>
+          <li>Coordena tarefas simples entre especialistas.</li>
+          <li>Produz uma solicitação estruturada e validada.</li>
+          <li>Executa uma manipulação em simulação.</li>
+          <li>Registra o resultado e trata ao menos um cenário de erro.</li>
+          <li>Código compreensível, versionado, testável e documentado.</li>
+        </ul>
+        <p class="note">Um protótipo educacional e uma base concreta para P&amp;D. Não é uma implantação pronta para produção.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section>
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">05 · Segurança desde o desenho</span>
+      <h2>O LLM nunca controla o atuador.</h2>
+      <p>Limites, validação humana e logs entram desde o primeiro agente. Esta separação é a assinatura da GETTER Academy.</p>
+    </div>
+    <div class="rv" style="overflow-x:auto">
+      <table class="table">
+        <thead><tr><th>Camada</th><th>Pode usar LLM?</th><th>Natureza</th></tr></thead>
+        <tbody>
+          <tr><td>Compreensão da intenção</td><td><span class="pill yes">Sim</span></td><td>Probabilística</td></tr>
+          <tr><td>Consulta de conhecimento</td><td><span class="pill yes">Sim, com fonte</span></td><td>Probabilística + fontes</td></tr>
+          <tr><td>Planejamento da tarefa</td><td><span class="pill lim">Sim, sob limites</span></td><td>Probabilística</td></tr>
+          <tr><td>Escolha de tool autorizada</td><td><span class="pill lim">Sim, sob política</span></td><td>Política controlada</td></tr>
+          <tr><td>Geração da RobotTask</td><td><span class="pill lim">Sim, validada</span></td><td>Contrato estruturado</td></tr>
+          <tr><td>Planejamento de movimento</td><td><span class="pill no">Não</span></td><td>Algoritmo determinístico</td></tr>
+          <tr><td>Controle de movimento</td><td><span class="pill no">Não</span></td><td>Controle em tempo real</td></tr>
+          <tr><td>Intertravamento e parada de emergência</td><td><span class="pill no">Não</span></td><td>Sistema de segurança</td></tr>
+          <tr><td>Autorização crítica</td><td><span class="pill hum">Humano + política</span></td><td>Governança</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note rv">Referências apresentadas para etapas futuras: NR-12, ISO 10218, ISO 13849 e NIST AI RMF. A formação não inclui auditoria normativa nem certificação de segurança funcional.</p>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="metodologia" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">06 · Metodologia</span>
+      <h2>Aprender, construir e demonstrar.</h2>
+      <p>Prova, não presença. Cada encontro segue o mesmo ciclo, e cada entrega é conferida contra uma rubrica observável.</p>
+    </div>
+    <div class="cycle">
+      <div class="rv"><b>1</b><h4>Retomar</h4><p>O que ficou da semana e as dúvidas da atividade orientada.</p></div>
+      <div class="rv"><b>2</b><h4>Explicar</h4><p>O conceito do dia, ligado a um exemplo industrial.</p></div>
+      <div class="rv"><b>3</b><h4>Demonstrar</h4><p>O instrutor constrói ao vivo, mostrando onde a IA erra.</p></div>
+      <div class="rv"><b>4</b><h4>Praticar</h4><p>Equipes implementam em dois blocos de laboratório.</p></div>
+      <div class="rv"><b>5</b><h4>Revisar</h4><p>Conferência contra a rubrica e commit da branch.</p></div>
+    </div>
+    <div class="grid g2" style="gap:48px">
+      <div class="rv">
+        <h3 class="sub">Um encontro de 4 horas</h3>
+        <ul class="agenda">
+          <li><span>20 min</span>Retomada e contexto</li>
+          <li><span>40–50 min</span>Conceitos</li>
+          <li><span>30–40 min</span>Demonstração ao vivo</li>
+          <li><span>60 min</span>Laboratório I</li>
+          <li><span>15 min</span>Intervalo</li>
+          <li><span>60 min</span>Laboratório II</li>
+          <li><span>25–35 min</span>Revisão, critérios e branch</li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h3 class="sub">Certificação baseada em evidências</h3>
+        <div class="bars">
+          <div class="bar"><span class="lbl">Capstone técnico</span><div class="track"><div class="fill" style="width:35%"></div></div><b>35%</b></div>
+          <div class="bar"><span class="lbl">Laboratórios incrementais</span><div class="track"><div class="fill" style="width:30%"></div></div><b>30%</b></div>
+          <div class="bar"><span class="lbl">Segurança, avaliação e documentação</span><div class="track"><div class="fill" style="width:20%"></div></div><b>20%</b></div>
+          <div class="bar"><span class="lbl">Apresentação e explicação</span><div class="track"><div class="fill" style="width:15%"></div></div><b>15%</b></div>
+        </div>
+        <p class="note">Certificado próprio da GETTER Academy, com presença mínima de 75% e aprovação nas atividades essenciais. A turma recebe ainda um sumário de resultados para P&amp;D.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE + STACK -->
+<section>
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">07 · Para quem</span>
+      <h2>Desenhada para equipes que constroem o futuro.</h2>
+      <p>Python básico ajuda, mas não é exigido. Um diagnóstico prévio ajusta exemplos e profundidade à turma.</p>
+    </div>
+    <div class="aud" style="margin-bottom:72px">
+      <div class="rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18a6 6 0 0112 0M12 6v6M9 8h6"/></svg></div><h4>Engenheiros</h4></div>
+      <div class="rv"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><h4>Técnicos de automação</h4></div>
+      <div class="rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg></div><h4>Software e dados</h4></div>
+      <div class="rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg></div><h4>P&amp;D</h4></div>
+      <div class="rv"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20a5 5 0 0110 0M11 20a5 5 0 0110 0"/></svg></div><h4>Times de inovação</h4></div>
+    </div>
+
+    <div class="head rv" style="margin-bottom:28px">
+      <span class="label">Stack de referência</span>
+      <h2 style="font-size:clamp(24px,3vw,34px)">Claude-first, Python-native. Simulação antes da operação real.</h2>
+    </div>
+    <div class="chips rv">
+      <span class="chip hl">Claude</span><span class="chip hl">Claude Code</span><span class="chip hl">Claude API</span>
+      <span class="chip">Python</span><span class="chip">Jupyter</span><span class="chip">VS Code</span><span class="chip">Git</span><span class="chip">Docker</span>
+      <span class="chip">RAG</span><span class="chip">MCP</span><span class="chip">ROS 2</span><span class="chip">MoveIt 2</span><span class="chip">Gazebo</span><span class="chip">Tracing &amp; Evals</span>
+    </div>
+    <p class="note rv">Labs em cloud e containers pré-configurados, CPU-first. Dados sintéticos ou autorizados, sem acesso a sistemas produtivos. NVIDIA Isaac Sim pode ser demonstrado como referência.</p>
+  </div>
+</section>
+
+<!-- ACADEMY -->
+<section id="academy" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">08 · A GETTER AI Academy</span>
+      <h2>Uma plataforma modular, não um curso avulso.</h2>
+      <p>Uma biblioteca de módulos que se combinam: de um briefing executivo de 4 horas a programas aplicados mais longos, sem redesenhar conteúdo.</p>
+    </div>
+
+    <h3 class="sub rv">Famílias de conhecimento</h3>
+    <div class="fam">
+      <div class="rv"><h4>AI Foundations</h4><p>Alfabetização técnica comum</p></div>
+      <div class="rv"><h4>AI Engineering</h4><p>Construção de aplicações</p></div>
+      <div class="rv"><h4>Agentic AI</h4><p>Sistemas que planejam, usam tools e coordenam trabalho</p></div>
+      <div class="rv"><h4>Physical AI &amp; Robotics</h4><p>Percepção, planejamento, manipulação e robot learning</p></div>
+      <div class="rv"><h4>Cloud &amp; Edge AI</h4><p>Execução, deploy, observabilidade e infraestrutura</p></div>
+      <div class="rv"><h4>AI Safety &amp; Governance</h4><p>Segurança, avaliação, risco e compliance</p></div>
+      <div class="rv"><h4>AI Strategy</h4><p>Valor, casos de uso e transformação industrial</p></div>
+      <div class="rv"><h4>Industrial Integration</h4><p>Especialização futura em MES, ERP, SCADA e CMMS</p></div>
+    </div>
+
+    <h3 class="sub rv">Catálogo de módulos</h3>
+    <div class="legend rv" style="margin:0 0 20px"><span><i></i>Compõem a formação Agentic AI &amp; Intelligent Robotics</span></div>
+    <div class="mods">
+      <div class="mod flex rv"><code>FND-101</code><h5>AI &amp; LLM Foundations</h5><span>4 h</span></div>
+      <div class="mod flex rv"><code>FND-110</code><h5>Reliable AI: Evals, Risks &amp; Guardrails</h5><span>4 h</span></div>
+      <div class="mod flex rv"><code>ENG-101</code><h5>Python, APIs &amp; Git for AI</h5><span>6 h</span></div>
+      <div class="mod flex rv"><code>ENG-120</code><h5>RAG &amp; Context Engineering</h5><span>6 h</span></div>
+      <div class="mod flex rv"><code>ENG-130</code><h5>Tools, Function Calling &amp; MCP</h5><span>6 h</span></div>
+      <div class="mod flex rv"><code>AGT-101</code><h5>Agent Fundamentals</h5><span>6 h</span></div>
+      <div class="mod flex rv"><code>AGT-210</code><h5>Agent Orchestration &amp; Multi-Agent</h5><span>8 h</span></div>
+      <div class="mod rv"><code>AGT-220</code><h5>Durable Agents, Memory &amp; HITL</h5><span>6 h</span></div>
+      <div class="mod flex rv"><code>PHY-101</code><h5>Physical AI Foundations</h5><span>4 h</span></div>
+      <div class="mod flex rv"><code>ROB-110</code><h5>ROS 2 &amp; Robot Systems</h5><span>8 h</span></div>
+      <div class="mod flex rv"><code>ROB-210</code><h5>Robot Manipulation &amp; Motion Planning</h5><span>12 h</span></div>
+      <div class="mod rv"><code>ROB-220</code><h5>Robot Learning, VLA &amp; Foundation Models</h5><span>8 h</span></div>
+      <div class="mod flex rv"><code>CLD-110</code><h5>Cloud AI &amp; Containers</h5><span>6 h</span></div>
+      <div class="mod flex rv"><code>GOV-110</code><h5>Safety for Agentic &amp; Physical AI</h5><span>6 h</span></div>
+      <div class="mod flex rv"><code>STR-101</code><h5>AI Strategy for Industry</h5><span>4 h</span></div>
+      <div class="mod rv"><code>IND-210</code><h5>Industrial Systems Integration</h5><span>8 h</span></div>
+    </div>
+
+    <h3 class="sub rv">Credenciais acumuláveis</h3>
+    <div class="ladder" style="margin-bottom:56px">
+      <div class="rv"><small>Nível 1</small><h4>Foundation</h4><p>Fundamentos e avaliação.</p></div>
+      <div class="rv"><span class="tag">Esta formação</span><small>Nível 2</small><h4>Practitioner</h4><p>Laboratório e projeto verificável.</p></div>
+      <div class="rv"><small>Nível 3</small><h4>Specialist</h4><p>Trilha técnica específica e projeto avançado.</p></div>
+      <div class="rv"><small>Nível 4</small><h4>Professional</h4><p>Várias especializações e um capstone.</p></div>
+    </div>
+
+    <h3 class="sub rv">Trilhas por perfil</h3>
+    <div class="tracks">
+      <div class="rv"><small>CEO e diretoria</small><b>AI &amp; Physical AI Executive Briefing</b><span>STR-101 + PHY-101</span></div>
+      <div class="rv"><small>Liderança industrial</small><b>AI Opportunity &amp; Governance Workshop</b><span>STR-101 + GOV-110</span></div>
+      <div class="rv"><small>Não técnicos</small><b>AI Foundations for Industry</b><span>FND-101 + FND-110</span></div>
+      <div class="rv"><small>Desenvolvedores</small><b>Agentic AI Engineering</b><span>ENG-101/120/130 + AGT-101/210</span></div>
+      <div class="rv"><small>Engenharia e P&amp;D</small><b>Agentic AI &amp; Intelligent Robotics</b><span>Formação de 40 h</span></div>
+      <div class="rv"><small>Automação e robótica</small><b>Physical AI &amp; Robotic Systems</b><span>PHY-101 + ROB-110/210</span></div>
+      <div class="rv"><small>Especialistas</small><b>Robot Learning &amp; VLA</b><span>ROB-220</span></div>
+      <div class="rv"><small>Arquitetura enterprise</small><b>Industrial Agent Integration</b><span>IND-210</span></div>
+      <div class="rv"><small>Inovação corporativa</small><b>Applied AI Lab</b><span>Combinação + projeto de 8–12 semanas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section>
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">09 · Referências</span>
+      <h2>Construída sobre referências globais.</h2>
+      <p>Práticas de formação e documentação de engenharia de instituições de referência. Programa desenvolvido e ministrado pela GETTER, sem alegar parceria, certificação ou endosso dessas instituições.</p>
+    </div>
+    <div class="refs">
+      <div class="rv"><h4>MIT Professional Education</h4><p>Engenharia de software com agentes de IA.</p></div>
+      <div class="rv"><h4>Anthropic &amp; DeepLearning.AI</h4><p>Claude, ferramentas e arquiteturas agênticas.</p></div>
+      <div class="rv"><h4>NVIDIA</h4><p>Physical AI, simulação e robótica.</p></div>
+      <div class="rv"><h4>ROS 2 &amp; MoveIt 2</h4><p>Manipulação e planejamento de movimento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">10 · Perguntas frequentes</span>
+      <h2>Antes de começar.</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Preciso saber programar em Python?</summary><p>Não é obrigatório. Noções de lógica ajudam, e a semana 2 cobre os fundamentos de Python. Participantes sem experiência recebem material preparatório e podem precisar de estudo complementar.</p></details>
+      <details class="rv"><summary>A formação usa robôs reais?</summary><p>Não. Todos os laboratórios rodam em simulação com ROS 2, MoveIt 2 e Gazebo. Robôs reais e integração OT são escopo adicional, condicionado a análise de riscos e autorização da empresa.</p></details>
+      <details class="rv"><summary>Inclui integração com SAP, MES ou ERP?</summary><p>Não nesta formação. Integração com sistemas corporativos é tema de um módulo específico do catálogo (IND-210).</p></details>
+      <details class="rv"><summary>Os dados da empresa ficam protegidos?</summary><p>Sim. Os exercícios usam dados sintéticos ou materiais expressamente autorizados. Nenhum acesso a sistemas produtivos é necessário.</p></details>
+      <details class="rv"><summary>Como funciona a certificação?</summary><p>Certificado próprio da GETTER Academy, baseado em evidências: laboratórios, capstone, segurança e documentação, e apresentação. Exige presença mínima de 75%.</p></details>
+      <details class="rv"><summary>Em 40 horas a equipe vira especialista em robótica?</summary><p>Não, e não prometemos isso. O objetivo é uma competência interdisciplinar aplicada e uma base concreta para novos projetos de P&amp;D.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contato">
+  <div class="cta-bg" role="img" aria-label="Braço robótico em linha de produção ao pôr do sol"></div>
+  <div class="wrap">
+    <span class="label">Conversa</span>
+    <h2>Vamos construir essa jornada <span class="accent">juntos.</span></h2>
+    <p>Uma base concreta para a próxima geração de sistemas industriais inteligentes.</p>
+    <a href="https://getter.ai/#contato" class="btn btn-primary">Fale com um especialista</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo"><img src="logo.webp" alt="GETTER" width="112" height="24"><small>AI Academy</small></a>
+        <p class="slogan">AMPLIFIED INDUSTRY</p>
+        <p>Inteligência industrial a partir da Amazônia.<br>Manaus · São Paulo · Porto.</p>
+      </div>
+      <div>
+        <h5>Academy</h5>
+        <ul><li><a href="#formacao">Formação</a></li><li><a href="#jornada">Jornada</a></li><li><a href="#projeto">Projeto integrador</a></li><li><a href="#academy">Catálogo</a></li></ul>
+      </div>
+      <div>
+        <h5>GETTER</h5>
+        <ul><li><a href="https://getter.ai/">getter.ai</a></li><li><a href="https://www.linkedin.com/company/getter-ai/">LinkedIn</a></li><li><a href="https://www.instagram.com/getter.ai/">Instagram</a></li><li><a href="https://www.youtube.com/@canalgetter">YouTube</a></li></ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 GETTER S.A.</span><span>Imagens conceituais criadas com IA.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),btn=document.getElementById('menuBtn');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
+})();
+</script>
+</body>
+</html>
